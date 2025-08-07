@@ -1,0 +1,33 @@
+project_id = "jaoualfteygycxorhcbc"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[http.headers]
+  "Access-Control-Allow-Origin" = "['http://localhost:8080', 'http://localhost:8081']"
+
+[inbucket]
+enabled = true
+port = 54324
+smtp_port = 54325
+pop3_port = 54326
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[functions.artist-register]
+verify_jwt = true
+
+[functions.artists-search]
+verify_jwt = false
+
+[functions.artist-pricing]
+verify_jwt = true
+
+[functions.booking-create]
+verify_jwt = true
